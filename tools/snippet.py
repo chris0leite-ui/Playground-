@@ -9,10 +9,14 @@ Beispiele:
 """
 
 import argparse
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+# Das Übungsprojekt ist importierbar, als wäre es installiert: `import daforecast`.
+PROJECT_DIR = Path(__file__).resolve().parent.parent / "uebungsprojekt"
 
 CODE_BLOCK = re.compile(r"```python\n(.*?)```", re.DOTALL)
 
@@ -28,6 +32,7 @@ def run(code: str) -> str:
         [sys.executable, "-c", code],
         capture_output=True,
         text=True,
+        env={**os.environ, "PYTHONPATH": str(PROJECT_DIR)},
     )
     return result.stdout + result.stderr
 

@@ -4,14 +4,14 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 
 ## Aktueller Stand
 
-- **Lektion:** Übungsprojekt anlegen, dann 07 Module und Imports (Phase 2)
+- **Lektion:** 07 Module, Imports, Pakete (Phase 2), am Übungsprojekt `uebungsprojekt/daforecast`
 - **Erledigt:** Einstufung (Ü1–Ü9)
 - **Erledigt in Lektion 01:** Häppchen 1a (Ü1–Ü3 + Modify), 1b (Ü4–Ü7 + Transfer), 1c (Ü8–Ü10 + 2× Modify), 1d (Ü11–Ü13 + Modify), 1e (Ü14–Ü15 + Modify + Transfer), 1f (Ü16–Ü18). **Lektion 01 abgeschlossen.**
 - **Erledigt in Lektion 02:** 2a (Ü1–Ü3 + Modify), 2b (Ü4–Ü6), 2c (Ü7–Ü8 + Modify), 2d (Ü9–Ü11), 2e (Ü12–Ü14 + Modify), 2f (Ü15–Ü16). **Lektion 02 abgeschlossen.**
 - **Erledigt in Lektion 03:** 3a (Ü1–Ü4 + Modify). **Lektion 03 abgeschlossen.**
 - **Erledigt in Lektion 04:** 4a (Ü1–Ü3 + Modify), 4b (Ü4–Ü5 + Modify), 4c (Ü6–Ü8 + Modify + Transfer), 4d (Ü9–Ü10 + Modify). **Lektion 04 und Phase 1 abgeschlossen.**
 - **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify), 6d (Ü7–Ü8). **Lektion 06 abgeschlossen.**
-- **Nächstes Häppchen:** Übungsprojekt `uebungsprojekt/` anlegen (kleines Polars-Projekt Day-Ahead-Preisprognose, synthetische Daten, mehrere Module, eine Basisklasse, fit/predict). Daran Lektion 07 (Module, Imports) aufhängen.
+- **Nächstes Häppchen:** 7a (Ü1–Ü2: `import` vs. `from … import`). Danach 7b (Ü3–Ü4), 7c (Ü5–Ü6), 7d (Ü7).
 - **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Phase 2 am 2026-11-27 erreicht. Bis zu 5 Karten pro Session (vereinbart 2026-11-27).
 
 ### Tempo nach Einstufung
@@ -183,3 +183,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-28 | 6c Ü6 und Modify (`super().describe()`) richtig. Häppchen 6c abgeschlossen | Vererbung sitzt |
 | 2026-11-29 | Karten: Listen-Operatoren, Slices, `sorted` richtig (Box 2); Listenvergleich und `in` bei Dict falsch (Box 1) | |
 | 2026-11-29 | Karte Listenvergleich auf Wunsch gelöscht. 6d Ü7 falsch (Liste * n), Ü8 richtig. **Lektion 06 abgeschlossen** | fit/predict-Muster |
+| 2026-11-29 | Übungsprojekt `daforecast` angelegt, Lektion 07 geschrieben (4 Häppchen, 7 Übungen) | `tools/snippet.py` setzt `PYTHONPATH` auf das Projekt |
