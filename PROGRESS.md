@@ -4,14 +4,14 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 
 ## Aktueller Stand
 
-- **Lektion:** 06 Klassen und Objekte (Phase 2, zügig)
+- **Lektion:** Übungsprojekt anlegen, dann 07 Module und Imports (Phase 2)
 - **Erledigt:** Einstufung (Ü1–Ü9)
 - **Erledigt in Lektion 01:** Häppchen 1a (Ü1–Ü3 + Modify), 1b (Ü4–Ü7 + Transfer), 1c (Ü8–Ü10 + 2× Modify), 1d (Ü11–Ü13 + Modify), 1e (Ü14–Ü15 + Modify + Transfer), 1f (Ü16–Ü18). **Lektion 01 abgeschlossen.**
 - **Erledigt in Lektion 02:** 2a (Ü1–Ü3 + Modify), 2b (Ü4–Ü6), 2c (Ü7–Ü8 + Modify), 2d (Ü9–Ü11), 2e (Ü12–Ü14 + Modify), 2f (Ü15–Ü16). **Lektion 02 abgeschlossen.**
 - **Erledigt in Lektion 03:** 3a (Ü1–Ü4 + Modify). **Lektion 03 abgeschlossen.**
 - **Erledigt in Lektion 04:** 4a (Ü1–Ü3 + Modify), 4b (Ü4–Ü5 + Modify), 4c (Ü6–Ü8 + Modify + Transfer), 4d (Ü9–Ü10 + Modify). **Lektion 04 und Phase 1 abgeschlossen.**
-- **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify)
-- **Nächstes Häppchen:** 6d (Ü7–Ü8): Das scikit-learn-Muster. Danach Lektion 06 abschließen und Übungsprojekt `uebungsprojekt/` anlegen. Lektion 06 hat 6a–6d (Ü1–Ü8). Übungsprojekt `uebungsprojekt/` anlegen, sobald Klassen sitzen. Lektion 04 hat 4a–4d (Ü1–Ü10). Danach Phase 2.
+- **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify), 6d (Ü7–Ü8). **Lektion 06 abgeschlossen.**
+- **Nächstes Häppchen:** Übungsprojekt `uebungsprojekt/` anlegen (kleines Polars-Projekt Day-Ahead-Preisprognose, synthetische Daten, mehrere Module, eine Basisklasse, fit/predict). Daran Lektion 07 (Module, Imports) aufhängen. Lektion 06 hat 6a–6d (Ü1–Ü8). Übungsprojekt `uebungsprojekt/` anlegen, sobald Klassen sitzen. Lektion 04 hat 4a–4d (Ü1–Ü10). Danach Phase 2.
 - **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Ziel: in ~2 Wochen Phase 2 (Klassen, Übungsprojekt). Lektion 02 hat 2a–2f (Ü1–Ü16)
 
 ### Tempo nach Einstufung
@@ -53,7 +53,6 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | `prices = [52.1, 48.3, 61.0]`: Was liefern `prices[1:10]`, `prices[10]` und `prices[5:10]`? | 2 | 2026-12-02 |
 | `prices = [50.0, 40.0]`: Was ergeben `prices + 5` und `prices > 45`? Wie filtert man stattdessen? | 2 | 2026-12-02 |
 | `d = {"wind": 12.4}`: Was liefert `for k in d`? Was ergeben `"wind" in d` und `12.4 in d`? | 1 | 2026-11-30 |
-| Was ergibt `["DE", "FR"] == ["FR", "DE"]` in Python, was `c("DE","FR") == c("FR","DE")` in R? | 1 | 2026-11-30 |
 | `zip([17, 18, 19], [89.5, 95.0])`: Was passiert mit der 19? Was würde R tun? Wie erzwingt man gleiche Längen? | 1 | 2026-11-27 |
 | `s = df["price"]`: Was ergeben `s + 5`, `s.to_list() + [5]` und `s.to_list() + 5`? | 1 | 2026-11-27 |
 | `[... for h in hours for q in qs]` vs. `[... for h, q in zip(hours, qs)]`: Was liefern die beiden? | 1 | 2026-11-28 |
@@ -68,6 +67,7 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | Zwei Objekte einer eigenen Klasse mit gleichen Attributen: Was ergibt `==`, und warum? | 1 | 2026-11-28 |
 | `class Book: trades = []` (im Klassenkörper) und `self.trades.append(...)`: Was passiert bei zwei Objekten? Wie richtig? | 1 | 2026-11-28 |
 | Eine Methode der Elternklasse ruft `self.mean()` auf. Welche `mean` läuft bei einem Objekt der Unterklasse? | 1 | 2026-11-29 |
+| `[self.mean_] * 3` mit `mean_ = 60.0`: Was kommt heraus? | 1 | 2026-11-30 |
 | Was fragt `==`, was fragt `is`? Wofür benutzt man `is` in der Praxis fast ausschließlich? | 1 | 2026-11-28 |
 
 ## Stolpersteine
@@ -85,6 +85,7 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 - **2026-11-19, L01 Ü5:** `a += [3]` wie `a = a + [3]` erwartet. Richtig geraten, aber nur wegen suggestiver Frage. Bei Listen ist `+=` in-place.
 - **2026-11-19, L01 Ü6:** Tupel als komplett unveränderlich angenommen. Die Liste darin bleibt aber veränderbar.
 - **2026-11-19, L01 Ü7:** Erwartet, dass die verbotene Änderung still ignoriert wird. Python wirft einen `TypeError`.
+- **2026-11-29, L06 Ü7:** `[self.mean_] * n` als Multiplikation (180.0) gelesen. Richtig: Liste wiederholt, `[60.0, 60.0, 60.0]`. Alter Stolperstein `[1, 2, 3] * 2` im neuen Kontext.
 - **2026-11-29, Karte:** `["DE","FR"] == ["FR","DE"]` als `True` (wie Set) und R als `TRUE TRUE` erwartet. Richtig: `False` bzw. `FALSE FALSE`.
 - **2026-11-29, Karte:** `12.4 in d` als Fehler erwartet („Schlüssel müssen Strings sein“). Richtig: `False`; Schlüssel können auch Zahlen sein.
 - **2026-11-28, Karte:** Erneut `df.with_columns(...)` als in-place mit Rückgabe `None` gelesen. Polars-Regel sitzt noch nicht: „Polars verhält sich wie Strings.“
@@ -181,3 +182,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-28 | Karten: 4 von 5 richtig (Box 3), `with_columns` erneut falsch (Box 1) | Polars in-place-Irrtum wiederholt |
 | 2026-11-28 | 6c Ü6 und Modify (`super().describe()`) richtig. Häppchen 6c abgeschlossen | Vererbung sitzt |
 | 2026-11-29 | Karten: Listen-Operatoren, Slices, `sorted` richtig (Box 2); Listenvergleich und `in` bei Dict falsch (Box 1) | |
+| 2026-11-29 | Karte Listenvergleich auf Wunsch gelöscht. 6d Ü7 falsch (Liste * n), Ü8 richtig. **Lektion 06 abgeschlossen** | fit/predict-Muster |
