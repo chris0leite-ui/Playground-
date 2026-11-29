@@ -44,16 +44,16 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | Bei Listen: Was ist der Unterschied zwischen `a = a + [3]` und `a += [3]`? Und bei Zahlen? | 3 | 2026-12-05 |
 | Eine Funktion endet. Was verschwindet: der lokale Name, das Objekt, oder beides? | 2 | 2026-11-30 |
 | `t = ("a", [1])`: Was passiert bei `t[1].append(2)`, was bei `t[0] = "b"`? | 2 | 2026-11-30 |
-| `sorted(x)` vs. `x.sort()`: Was verändert sich, was wird jeweils zurückgegeben? | 1 | 2026-11-26 |
+| `sorted(x)` vs. `x.sort()`: Was verändert sich, was wird jeweils zurückgegeben? | 2 | 2026-12-02 |
 | `name.strip()` steht allein in einer Zeile. Was passiert mit `name`, und warum? | 2 | 2026-11-28 |
 | Warum schreibt man `def f(x, history=None)` statt `history=[]`? Wann wird der Default erzeugt? | 2 | 2026-11-29 |
 | Kann eine Funktion ein übergebenes Objekt außen sichtbar verändern? Und in R? | 2 | 2026-11-29 |
 | `grid2 = grid.copy()`, dann `grid2["lr"].append(0.1)`: Ändert sich `grid`? Und bei `grid2["lr"] = [0.1]`? | 2 | 2026-11-28 |
 | Was macht `df.with_columns(...)` allein in einer Zeile mit `df`? Was gibt es zurück? | 1 | 2026-11-29 |
-| `prices = [52.1, 48.3, 61.0]`: Was liefern `prices[1:10]`, `prices[10]` und `prices[5:10]`? | 1 | 2026-11-26 |
-| `prices = [50.0, 40.0]`: Was ergeben `prices + 5` und `prices > 45`? Wie filtert man stattdessen? | 1 | 2026-11-26 |
-| `d = {"wind": 12.4}`: Was liefert `for k in d`? Was ergeben `"wind" in d` und `12.4 in d`? | 1 | 2026-11-26 |
-| Was ergibt `["DE", "FR"] == ["FR", "DE"]` in Python, was `c("DE","FR") == c("FR","DE")` in R? | 1 | 2026-11-26 |
+| `prices = [52.1, 48.3, 61.0]`: Was liefern `prices[1:10]`, `prices[10]` und `prices[5:10]`? | 2 | 2026-12-02 |
+| `prices = [50.0, 40.0]`: Was ergeben `prices + 5` und `prices > 45`? Wie filtert man stattdessen? | 2 | 2026-12-02 |
+| `d = {"wind": 12.4}`: Was liefert `for k in d`? Was ergeben `"wind" in d` und `12.4 in d`? | 1 | 2026-11-30 |
+| Was ergibt `["DE", "FR"] == ["FR", "DE"]` in Python, was `c("DE","FR") == c("FR","DE")` in R? | 1 | 2026-11-30 |
 | `zip([17, 18, 19], [89.5, 95.0])`: Was passiert mit der 19? Was würde R tun? Wie erzwingt man gleiche Längen? | 1 | 2026-11-27 |
 | `s = df["price"]`: Was ergeben `s + 5`, `s.to_list() + [5]` und `s.to_list() + 5`? | 1 | 2026-11-27 |
 | `[... for h in hours for q in qs]` vs. `[... for h, q in zip(hours, qs)]`: Was liefern die beiden? | 1 | 2026-11-28 |
@@ -85,6 +85,8 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 - **2026-11-19, L01 Ü5:** `a += [3]` wie `a = a + [3]` erwartet. Richtig geraten, aber nur wegen suggestiver Frage. Bei Listen ist `+=` in-place.
 - **2026-11-19, L01 Ü6:** Tupel als komplett unveränderlich angenommen. Die Liste darin bleibt aber veränderbar.
 - **2026-11-19, L01 Ü7:** Erwartet, dass die verbotene Änderung still ignoriert wird. Python wirft einen `TypeError`.
+- **2026-11-29, Karte:** `["DE","FR"] == ["FR","DE"]` als `True` (wie Set) und R als `TRUE TRUE` erwartet. Richtig: `False` bzw. `FALSE FALSE`.
+- **2026-11-29, Karte:** `12.4 in d` als Fehler erwartet („Schlüssel müssen Strings sein“). Richtig: `False`; Schlüssel können auch Zahlen sein.
 - **2026-11-28, Karte:** Erneut `df.with_columns(...)` als in-place mit Rückgabe `None` gelesen. Polars-Regel sitzt noch nicht: „Polars verhält sich wie Strings.“
 - **2026-11-27, L06 Ü5:** Klassenattribut `trades = []` als eigene Liste pro Objekt gelesen. Richtig: eine geteilte Liste (wie `history=[]`).
 - **2026-11-27, L06 Ü2:** `p2.volume = 0.0` nach `p2 = p1` als Umkleben ohne Wirkung auf `p1` gelesen. Richtig: Das Attribut hängt am gemeinsamen Objekt, also ändert sich `p1` mit. Dachte, Attribute ändern brauche eine Methode.
@@ -178,3 +180,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-27 | 6b Ü3, Ü4 richtig, Ü5 falsch (Klassenattribut geteilt), Modify richtig. Häppchen 6b abgeschlossen | Traceback mit zwei Ebenen gelesen |
 | 2026-11-28 | Karten: 4 von 5 richtig (Box 3), `with_columns` erneut falsch (Box 1) | Polars in-place-Irrtum wiederholt |
 | 2026-11-28 | 6c Ü6 und Modify (`super().describe()`) richtig. Häppchen 6c abgeschlossen | Vererbung sitzt |
+| 2026-11-29 | Karten: Listen-Operatoren, Slices, `sorted` richtig (Box 2); Listenvergleich und `in` bei Dict falsch (Box 1) | |
