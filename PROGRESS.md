@@ -54,7 +54,7 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | `prices = [50.0, 40.0]`: Was ergeben `prices + 5` und `prices > 45`? Wie filtert man stattdessen? | 2 | 2026-12-02 |
 | `d = {"wind": 12.4}`: Was liefert `for k in d`? Was ergeben `"wind" in d` und `12.4 in d`? | 1 | 2026-11-30 |
 | `zip([17, 18, 19], [89.5, 95.0])`: Was passiert mit der 19? Was würde R tun? Wie erzwingt man gleiche Längen? | 1 | 2026-11-30 |
-| `s = df["price"]`: Was ergeben `s + 5`, `s.to_list() + [5]` und `s.to_list() + 5`? | 1 | 2026-11-30 |
+| `df = pl.DataFrame({"price": [50.0, 40.0]})`, `s = df["price"]`: Was ergeben `s + 5`, `s.to_list() + [5]` und `s.to_list() + 5`? | 1 | 2026-11-30 |
 | `[... for h in hours for q in qs]` vs. `[... for h, q in zip(hours, qs)]`: Was liefern die beiden? | 2 | 2026-12-02 |
 | Ist `f(lag=4, "price")` in Python erlaubt? Und in R? Was passiert mit Zeilen davor? | 1 | 2026-11-28 |
 | `SyntaxError` vs. `TypeError`: Wann wird welcher bemerkt, und woran erkennt man ihn? | 1 | 2026-11-28 |
@@ -74,7 +74,7 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 
 _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 
-- **2026-11-29, Karte:** `s + 5` bei einer Polars-Series als Fehler erwartet (Listen-Regel übertragen) und `s.to_list() + [5]` als `["price", 5]`. Richtig: Series rechnet elementweise wie ein R-Vektor; `to_list()` liefert die Werte, nicht den Spaltennamen.
+- **2026-11-29, Karte:** `s + 5` bei einer Polars-Series als Fehler erwartet. Karte war unklar gestellt (ohne Daten, `df` als leer mit nur dem Spaltennamen gelesen), daher nicht gewertet; Karte um Beispieldaten ergänzt.
 - **2026-11-29, Karte:** `zip(..., strict=True)` nicht genannt.
 - **2026-11-19, Ü1:** `x[-1]` als „alle außer dem ersten“ gelesen (R-Semantik). In Python ist es das letzte Element.
 - **2026-11-19, Ü1:** `x[1:3]` als „Elemente 2 bis 4“ gelesen. Richtig: Position 1 und 2, das Ende ist exklusiv.
@@ -135,6 +135,7 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 - Möchte bald zu Software-Design und komplexeren Fällen kommen.
 - Keine Ankündigungen wie „zwei der drei Fallen“: verrät, dass noch eine kommt (L02 Ü6).
 - Kartentexte dürfen die Antwort nicht verraten (alte Karte „warum genau zwei Elemente“ umformuliert).
+- Karten müssen ohne Kontext lösbar sein: Beispieldaten immer in die Karte schreiben (Rückmeldung 2026-11-29).
 - Sagt „b zeigt auf a“. Präziser: Namen zeigen immer auf Objekte, nie auf andere Namen. Darauf achten.
 
 ## Sessionlog
