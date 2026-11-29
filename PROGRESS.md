@@ -45,17 +45,17 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | Eine Funktion endet. Was verschwindet: der lokale Name, das Objekt, oder beides? | 2 | 2026-11-30 |
 | `t = ("a", [1])`: Was passiert bei `t[1].append(2)`, was bei `t[0] = "b"`? | 2 | 2026-11-30 |
 | `sorted(x)` vs. `x.sort()`: Was verändert sich, was wird jeweils zurückgegeben? | 2 | 2026-12-02 |
-| `name.strip()` steht allein in einer Zeile. Was passiert mit `name`, und warum? | 2 | 2026-11-28 |
+| `name.strip()` steht allein in einer Zeile. Was passiert mit `name`, und warum? | 3 | 2026-12-06 |
 | Warum schreibt man `def f(x, history=None)` statt `history=[]`? Wann wird der Default erzeugt? | 2 | 2026-11-29 |
 | Kann eine Funktion ein übergebenes Objekt außen sichtbar verändern? Und in R? | 2 | 2026-11-29 |
-| `grid2 = grid.copy()`, dann `grid2["lr"].append(0.1)`: Ändert sich `grid`? Und bei `grid2["lr"] = [0.1]`? | 2 | 2026-11-28 |
+| `grid2 = grid.copy()`, dann `grid2["lr"].append(0.1)`: Ändert sich `grid`? Und bei `grid2["lr"] = [0.1]`? | 3 | 2026-12-06 |
 | Was macht `df.with_columns(...)` allein in einer Zeile mit `df`? Was gibt es zurück? | 1 | 2026-11-29 |
 | `prices = [52.1, 48.3, 61.0]`: Was liefern `prices[1:10]`, `prices[10]` und `prices[5:10]`? | 2 | 2026-12-02 |
 | `prices = [50.0, 40.0]`: Was ergeben `prices + 5` und `prices > 45`? Wie filtert man stattdessen? | 2 | 2026-12-02 |
 | `d = {"wind": 12.4}`: Was liefert `for k in d`? Was ergeben `"wind" in d` und `12.4 in d`? | 1 | 2026-11-30 |
-| `zip([17, 18, 19], [89.5, 95.0])`: Was passiert mit der 19? Was würde R tun? Wie erzwingt man gleiche Längen? | 1 | 2026-11-27 |
-| `s = df["price"]`: Was ergeben `s + 5`, `s.to_list() + [5]` und `s.to_list() + 5`? | 1 | 2026-11-27 |
-| `[... for h in hours for q in qs]` vs. `[... for h, q in zip(hours, qs)]`: Was liefern die beiden? | 1 | 2026-11-28 |
+| `zip([17, 18, 19], [89.5, 95.0])`: Was passiert mit der 19? Was würde R tun? Wie erzwingt man gleiche Längen? | 1 | 2026-11-30 |
+| `s = df["price"]`: Was ergeben `s + 5`, `s.to_list() + [5]` und `s.to_list() + 5`? | 1 | 2026-11-30 |
+| `[... for h in hours for q in qs]` vs. `[... for h, q in zip(hours, qs)]`: Was liefern die beiden? | 2 | 2026-12-02 |
 | Ist `f(lag=4, "price")` in Python erlaubt? Und in R? Was passiert mit Zeilen davor? | 1 | 2026-11-28 |
 | `SyntaxError` vs. `TypeError`: Wann wird welcher bemerkt, und woran erkennt man ihn? | 1 | 2026-11-28 |
 | Eine Funktion ruft `print(x)` auf, hat aber kein `return`. Was zeigt `r = f(...)` an, was steht danach in `r`? | 1 | 2026-11-28 |
@@ -74,6 +74,8 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 
 _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 
+- **2026-11-29, Karte:** `s + 5` bei einer Polars-Series als Fehler erwartet (Listen-Regel übertragen) und `s.to_list() + [5]` als `["price", 5]`. Richtig: Series rechnet elementweise wie ein R-Vektor; `to_list()` liefert die Werte, nicht den Spaltennamen.
+- **2026-11-29, Karte:** `zip(..., strict=True)` nicht genannt.
 - **2026-11-19, Ü1:** `x[-1]` als „alle außer dem ersten“ gelesen (R-Semantik). In Python ist es das letzte Element.
 - **2026-11-19, Ü1:** `x[1:3]` als „Elemente 2 bis 4“ gelesen. Richtig: Position 1 und 2, das Ende ist exklusiv.
 - **2026-11-19, Ü2:** `b = a` als Kopie verstanden (R: copy-on-modify). → Kernthema von Lektion 01.
@@ -184,3 +186,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-29 | Karten: Listen-Operatoren, Slices, `sorted` richtig (Box 2); Listenvergleich und `in` bei Dict falsch (Box 1) | |
 | 2026-11-29 | Karte Listenvergleich auf Wunsch gelöscht. 6d Ü7 falsch (Liste * n), Ü8 richtig. **Lektion 06 abgeschlossen** | fit/predict-Muster |
 | 2026-11-29 | Übungsprojekt `daforecast` angelegt, Lektion 07 geschrieben (4 Häppchen, 7 Übungen) | `tools/snippet.py` setzt `PYTHONPATH` auf das Projekt |
+| 2026-11-29 | Karten: `strip`, flache Kopie (Box 3), zwei `for` (Box 2) richtig; `zip` halb (`strict=True` fehlte), Series `+ 5` falsch (Box 1) | Series = Vektor, Liste nicht |
