@@ -11,8 +11,8 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 - **Erledigt in Lektion 03:** 3a (Ü1–Ü4 + Modify). **Lektion 03 abgeschlossen.**
 - **Erledigt in Lektion 04:** 4a (Ü1–Ü3 + Modify), 4b (Ü4–Ü5 + Modify), 4c (Ü6–Ü8 + Modify + Transfer), 4d (Ü9–Ü10 + Modify). **Lektion 04 und Phase 1 abgeschlossen.**
 - **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify), 6d (Ü7–Ü8). **Lektion 06 abgeschlossen.**
-- **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify).
-- **Nächstes Häppchen:** 7b (Ü3–Ü4: was beim Import passiert, `__name__`). Danach 7c (Ü5–Ü6), 7d (Ü7).
+- **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify), 7b (Ü3–Ü4; Modify gestellt, Antwort offen: letzte Zeile nur `main()` ohne `if`, was gibt `import run_forecast; print("fertig")` aus? Erwartet: MAE-Tabelle, dann `fertig`).
+- **Nächstes Häppchen:** ggf. Modify zu 7b auflösen, dann 7c (Ü5–Ü6: Pakete, `__init__.py`), danach 7d (Ü7).
 - **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Phase 2 am 2026-11-27 erreicht. Bis zu 5 Karten pro Session (vereinbart 2026-11-27).
 
 ### Tempo nach Einstufung
@@ -71,11 +71,13 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | `[self.mean_] * 3` mit `mean_ = 60.0`: Was kommt heraus? | 1 | 2026-11-30 |
 | Was fragt `==`, was fragt `is`? Wofür benutzt man `is` in der Praxis fast ausschließlich? | 1 | 2026-11-28 |
 | `from daforecast.config import FEATURES` (Liste mit 2 Einträgen), `import daforecast.config as cfg`, dann `FEATURES.append("x")`: Was ist `len(cfg.FEATURES)`? Kopiert `from … import`? | 1 | 2026-11-30 |
+| Eine Datei endet mit `if __name__ == "__main__": main()`. Was passiert bei `python datei.py`, was bei `import datei`? Welchen Wert hat `__name__` jeweils? | 1 | 2026-11-30 |
 
 ## Stolpersteine
 
 _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 
+- **2026-11-29, L07 Ü3:** `if __name__ == "__main__":` unbekannt, keine Vorhersage möglich. Nach Erklärung Ü4 fast richtig (`main` statt `__main__`, Punktpfad als zweite Möglichkeit genannt).
 - **2026-11-29, L07 Ü2:** `len(cfg.FEATURES)` nach `FEATURES.append(...)` als 2 geraten. Unklar war, ob `from … import` kopiert. Richtig: zweites Etikett am selben Objekt, also 3. Die entscheidende Frage hat er selbst gestellt.
 - **2026-11-29, Karte:** `s + 5` bei einer Polars-Series als Fehler erwartet. Karte war unklar gestellt (ohne Daten, `df` als leer mit nur dem Spaltennamen gelesen), daher nicht gewertet; Karte um Beispieldaten ergänzt.
 - **2026-11-29, Karte:** `zip(..., strict=True)` nicht genannt.
@@ -193,3 +195,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-29 | Karten: `strip`, flache Kopie (Box 3), zwei `for` (Box 2) richtig; `zip` halb (`strict=True` fehlte), Series `+ 5` falsch (Box 1) | Series = Vektor, Liste nicht |
 | 2026-11-29 | 7a Ü1 richtig (sauber begründet), Ü2 halb (`24 48` richtig, Listenlänge geraten) | `from … import` = zweites Etikett, keine Kopie |
 | 2026-11-29 | 7a Modify (`FEATURES = FEATURES + [...]`) richtig und sauber begründet. Häppchen 7a abgeschlossen | Umkleben vs. Verändern auf Module übertragen |
+| 2026-11-29 | 7b Ü3 nicht vorhergesagt (Muster unbekannt), Ü4 im Kern richtig. Modify gestellt | Import führt Datei einmal aus; `__main__` |
