@@ -11,8 +11,8 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 - **Erledigt in Lektion 03:** 3a (Ü1–Ü4 + Modify). **Lektion 03 abgeschlossen.**
 - **Erledigt in Lektion 04:** 4a (Ü1–Ü3 + Modify), 4b (Ü4–Ü5 + Modify), 4c (Ü6–Ü8 + Modify + Transfer), 4d (Ü9–Ü10 + Modify). **Lektion 04 und Phase 1 abgeschlossen.**
 - **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify), 6d (Ü7–Ü8). **Lektion 06 abgeschlossen.**
-- **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify), 7b (Ü3–Ü4; Modify gestellt, Antwort offen: letzte Zeile nur `main()` ohne `if`, was gibt `import run_forecast; print("fertig")` aus? Erwartet: MAE-Tabelle, dann `fertig`).
-- **Nächstes Häppchen:** ggf. Modify zu 7b auflösen, dann 7c (Ü5–Ü6: Pakete, `__init__.py`), danach 7d (Ü7).
+- **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify), 7b (Ü3–Ü4 + Modify).
+- **Nächstes Häppchen:** 7c (Ü5–Ü6: Pakete, `__init__.py`), danach 7d (Ü7).
 - **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Phase 2 am 2026-11-27 erreicht. Bis zu 5 Karten pro Session (vereinbart 2026-11-27).
 
 ### Tempo nach Einstufung
@@ -196,3 +196,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-29 | 7a Ü1 richtig (sauber begründet), Ü2 halb (`24 48` richtig, Listenlänge geraten) | `from … import` = zweites Etikett, keine Kopie |
 | 2026-11-29 | 7a Modify (`FEATURES = FEATURES + [...]`) richtig und sauber begründet. Häppchen 7a abgeschlossen | Umkleben vs. Verändern auf Module übertragen |
 | 2026-11-29 | 7b Ü3 nicht vorhergesagt (Muster unbekannt), Ü4 im Kern richtig. Modify gestellt | Import führt Datei einmal aus; `__main__` |
+| 2026-11-29 | 7b Modify (`main()` ohne `if`) richtig. Häppchen 7b abgeschlossen | Import mit Nebenwirkung |
