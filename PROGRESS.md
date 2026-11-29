@@ -11,8 +11,8 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 - **Erledigt in Lektion 03:** 3a (Ü1–Ü4 + Modify). **Lektion 03 abgeschlossen.**
 - **Erledigt in Lektion 04:** 4a (Ü1–Ü3 + Modify), 4b (Ü4–Ü5 + Modify), 4c (Ü6–Ü8 + Modify + Transfer), 4d (Ü9–Ü10 + Modify). **Lektion 04 und Phase 1 abgeschlossen.**
 - **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify), 6d (Ü7–Ü8). **Lektion 06 abgeschlossen.**
-- **Nächstes Häppchen:** Übungsprojekt `uebungsprojekt/` anlegen (kleines Polars-Projekt Day-Ahead-Preisprognose, synthetische Daten, mehrere Module, eine Basisklasse, fit/predict). Daran Lektion 07 (Module, Imports) aufhängen. Lektion 06 hat 6a–6d (Ü1–Ü8). Übungsprojekt `uebungsprojekt/` anlegen, sobald Klassen sitzen. Lektion 04 hat 4a–4d (Ü1–Ü10). Danach Phase 2.
-- **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Ziel: in ~2 Wochen Phase 2 (Klassen, Übungsprojekt). Lektion 02 hat 2a–2f (Ü1–Ü16)
+- **Nächstes Häppchen:** Übungsprojekt `uebungsprojekt/` anlegen (kleines Polars-Projekt Day-Ahead-Preisprognose, synthetische Daten, mehrere Module, eine Basisklasse, fit/predict). Daran Lektion 07 (Module, Imports) aufhängen.
+- **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Phase 2 am 2026-11-27 erreicht. Bis zu 5 Karten pro Session (vereinbart 2026-11-27).
 
 ### Tempo nach Einstufung
 
