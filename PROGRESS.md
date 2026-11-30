@@ -57,19 +57,19 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | `zip([17, 18, 19], [89.5, 95.0])`: Was passiert mit der 19? Was würde R tun? Wie erzwingt man gleiche Längen? | 1 | 2026-11-30 |
 | `df = pl.DataFrame({"price": [50.0, 40.0]})`, `s = df["price"]`: Was ergeben `s + 5`, `s.to_list() + [5]` und `s.to_list() + 5`? | 1 | 2026-11-30 |
 | `[... for h in hours for q in qs]` vs. `[... for h, q in zip(hours, qs)]`: Was liefern die beiden? | 2 | 2026-12-02 |
-| Ist `f(lag=4, "price")` in Python erlaubt? Und in R? Was passiert mit Zeilen davor? | 1 | 2026-11-28 |
-| `SyntaxError` vs. `TypeError`: Wann wird welcher bemerkt, und woran erkennt man ihn? | 1 | 2026-11-28 |
-| Eine Funktion ruft `print(x)` auf, hat aber kein `return`. Was zeigt `r = f(...)` an, was steht danach in `r`? | 1 | 2026-11-28 |
+| `def make_feature(col, lag=1)`; davor `print("start")`, dann `make_feature(lag=4, "price")`: In Python erlaubt? In R? Erscheint `start`? Welche Regel gilt für die Reihenfolge? | 2 | 2026-12-03 |
+| `SyntaxError` vs. `TypeError`: Wann wird welcher bemerkt, und woran erkennt man ihn? | 2 | 2026-12-03 |
+| `def show_price(x): print(x * 2)` (kein `return`), dann `r = show_price(30.0)`: Was erscheint auf dem Bildschirm, was steht danach in `r`? | 2 | 2026-12-03 |
 | `def f(*a, **k)` vs. Aufruf `f(*liste, **d)`: Was bewirken die Sterne jeweils? Welche Typen haben `a` und `k`? | 1 | 2026-11-28 |
 | `train("lgbm", **{"max_depth": 5})`: Was passiert ohne und was mit `**kwargs` in der Definition von `train`? | 1 | 2026-11-28 |
 | `f = double` vs. `g = double(4)`: Was steht jeweils in `f` und `g`? | 1 | 2026-11-28 |
 | `sorted(d, key=lambda k: d[k])` vs. `sorted(d.items(), key=lambda kv: kv[1])`: Was kommt jeweils heraus? | 1 | 2026-11-28 |
 | `p2 = p1`, dann `p2.volume = 0.0`: Was ist `p1.volume`? Braucht man dafür eine Methode? | 1 | 2026-11-28 |
-| Zwei Objekte einer eigenen Klasse mit gleichen Attributen: Was ergibt `==`, und warum? | 1 | 2026-11-28 |
+| `p1 = Position("DE", 10.0)`, `p2 = Position("DE", 10.0)` (eigene Klasse, nur `__init__`): Was ergibt `p1 == p2`, und warum? | 1 | 2026-12-01 |
 | `class Book: trades = []` (im Klassenkörper) und `self.trades.append(...)`: Was passiert bei zwei Objekten? Wie richtig? | 1 | 2026-11-28 |
 | Eine Methode der Elternklasse ruft `self.mean()` auf. Welche `mean` läuft bei einem Objekt der Unterklasse? | 1 | 2026-11-29 |
 | `[self.mean_] * 3` mit `mean_ = 60.0`: Was kommt heraus? | 1 | 2026-11-30 |
-| Was fragt `==`, was fragt `is`? Wofür benutzt man `is` in der Praxis fast ausschließlich? | 1 | 2026-11-28 |
+| Was fragt `==`, was fragt `is`? Wofür benutzt man `is` in der Praxis fast ausschließlich? | 2 | 2026-12-03 |
 | `from daforecast.config import FEATURES` (Liste mit 2 Einträgen), `import daforecast.config as cfg`, dann `FEATURES.append("x")`: Was ist `len(cfg.FEATURES)`? Kopiert `from … import`? | 1 | 2026-11-30 |
 | Eine Datei endet mit `if __name__ == "__main__": main()`. Was passiert bei `python datei.py`, was bei `import datei`? Welchen Wert hat `__name__` jeweils? | 1 | 2026-11-30 |
 | `daforecast/__init__.py` enthält nur `__version__`. Was liefert `import daforecast` gefolgt von `daforecast.config.AREA`? Was führt `import paket` aus? | 1 | 2026-12-01 |
@@ -80,6 +80,7 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 
 _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 
+- **2026-11-30, Karte:** `p1 == p2` bei zwei gleich befüllten Objekten einer eigenen Klasse als `True` erwartet (unsicher). Richtig: `False`, ohne `__eq__` vergleicht `==` die Identität.
 - **2026-11-30, L07 7c Modify:** Erwartet, dass `from ..config import TARGET` nur `TARGET` lädt und `daforecast.config` weiter fehlt. Richtig: Das Modul wird immer ganz ausgeführt und hängt danach am Paket; `from` bestimmt nur, welche Namen beim Importierenden landen.
 - **2026-11-30, L07 Ü5:** `import daforecast` und dann `daforecast.config.AREA` als `DE` geraten. Richtig: `AttributeError`, `import paket` führt nur `__init__.py` aus, Untermodule sind nicht automatisch da.
 - **2026-11-30, L07 Ü6:** `MeanModel.__module__` als `daforecast.models` geraten (Importweg statt Definitionsort). Richtig: `daforecast.models.naive`.
@@ -205,3 +206,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-29 | 7b Modify (`main()` ohne `if`) richtig. Häppchen 7b abgeschlossen | Import mit Nebenwirkung |
 | 2026-11-30 | 7c Ü5 halb (`AttributeError` nicht erwartet), Ü6 halb (`__module__` = Definitionsort). Modify gestellt. Karten vom 30.11. noch nicht abgefragt (Session lief über Mitternacht) | `__init__.py` reicht Namen weiter |
 | 2026-11-30 | 7c Modify falsch, aber folgerichtig gedacht. Häppchen 7c abgeschlossen | Laden (ganzes Modul) vs. Binden (nur genannte Namen) |
+| 2026-11-30 | Karten: `print` ohne `return`, Argumentreihenfolge, `==`/`is`, Fehlertypen richtig (Box 2); `==` bei eigener Klasse falsch (Box 1). Karten um Beispielcode ergänzt | Antwortet per Spracheingabe, Tippfehler großzügig lesen |
