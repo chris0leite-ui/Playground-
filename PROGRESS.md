@@ -11,8 +11,8 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 - **Erledigt in Lektion 03:** 3a (Ü1–Ü4 + Modify). **Lektion 03 abgeschlossen.**
 - **Erledigt in Lektion 04:** 4a (Ü1–Ü3 + Modify), 4b (Ü4–Ü5 + Modify), 4c (Ü6–Ü8 + Modify + Transfer), 4d (Ü9–Ü10 + Modify). **Lektion 04 und Phase 1 abgeschlossen.**
 - **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify), 6d (Ü7–Ü8). **Lektion 06 abgeschlossen.**
-- **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify), 7b (Ü3–Ü4 + Modify), 7c (Ü5–Ü6; Modify gestellt, Antwort offen: `import daforecast`, `import daforecast.models`, dann `print(daforecast.config.AREA)`. Ergebnis: `DE`, weil `models/base.py` `..config` importiert).
-- **Nächstes Häppchen:** ggf. Modify zu 7c auflösen, dann 7d (Ü7: Aufrufkette durch drei Dateien). Danach Lektion 08 schreiben (Type Hints, Dataclasses) und das Übungsprojekt darum erweitern.
+- **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify), 7b (Ü3–Ü4 + Modify), 7c (Ü5–Ü6 + Modify).
+- **Nächstes Häppchen:** 7d (Ü7: Aufrufkette durch drei Dateien). Danach Lektion 08 schreiben (Type Hints, Dataclasses) und das Übungsprojekt darum erweitern.
 - **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Phase 2 am 2026-11-27 erreicht. Bis zu 5 Karten pro Session (vereinbart 2026-11-27).
 
 ### Tempo nach Einstufung
@@ -74,11 +74,13 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | Eine Datei endet mit `if __name__ == "__main__": main()`. Was passiert bei `python datei.py`, was bei `import datei`? Welchen Wert hat `__name__` jeweils? | 1 | 2026-11-30 |
 | `daforecast/__init__.py` enthält nur `__version__`. Was liefert `import daforecast` gefolgt von `daforecast.config.AREA`? Was führt `import paket` aus? | 1 | 2026-12-01 |
 | `from daforecast.models import MeanModel` funktioniert, obwohl die Klasse in `models/naive.py` steht. Wie kommt das, und wo sieht man beim Lesen nach? | 1 | 2026-12-01 |
+| `from ..config import TARGET` in `base.py`: Wie viel von `config.py` wird ausgeführt? Welche Namen gibt es danach in `base.py`? | 1 | 2026-12-01 |
 
 ## Stolpersteine
 
 _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 
+- **2026-11-30, L07 7c Modify:** Erwartet, dass `from ..config import TARGET` nur `TARGET` lädt und `daforecast.config` weiter fehlt. Richtig: Das Modul wird immer ganz ausgeführt und hängt danach am Paket; `from` bestimmt nur, welche Namen beim Importierenden landen.
 - **2026-11-30, L07 Ü5:** `import daforecast` und dann `daforecast.config.AREA` als `DE` geraten. Richtig: `AttributeError`, `import paket` führt nur `__init__.py` aus, Untermodule sind nicht automatisch da.
 - **2026-11-30, L07 Ü6:** `MeanModel.__module__` als `daforecast.models` geraten (Importweg statt Definitionsort). Richtig: `daforecast.models.naive`.
 - **2026-11-29, L07 Ü3:** `if __name__ == "__main__":` unbekannt, keine Vorhersage möglich. Nach Erklärung Ü4 fast richtig (`main` statt `__main__`, Punktpfad als zweite Möglichkeit genannt).
@@ -202,3 +204,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-29 | 7b Ü3 nicht vorhergesagt (Muster unbekannt), Ü4 im Kern richtig. Modify gestellt | Import führt Datei einmal aus; `__main__` |
 | 2026-11-29 | 7b Modify (`main()` ohne `if`) richtig. Häppchen 7b abgeschlossen | Import mit Nebenwirkung |
 | 2026-11-30 | 7c Ü5 halb (`AttributeError` nicht erwartet), Ü6 halb (`__module__` = Definitionsort). Modify gestellt. Karten vom 30.11. noch nicht abgefragt (Session lief über Mitternacht) | `__init__.py` reicht Namen weiter |
+| 2026-11-30 | 7c Modify falsch, aber folgerichtig gedacht. Häppchen 7c abgeschlossen | Laden (ganzes Modul) vs. Binden (nur genannte Namen) |
