@@ -4,7 +4,7 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 
 ## Aktueller Stand
 
-- **Lektion:** 08 Type Hints und Dataclasses (Phase 2), noch zu schreiben, am Übungsprojekt `uebungsprojekt/daforecast`
+- **Lektion:** 08 Type Hints und Dataclasses (Phase 2), am Übungsprojekt `uebungsprojekt/daforecast`
 - **Erledigt:** Einstufung (Ü1–Ü9)
 - **Erledigt in Lektion 01:** Häppchen 1a (Ü1–Ü3 + Modify), 1b (Ü4–Ü7 + Transfer), 1c (Ü8–Ü10 + 2× Modify), 1d (Ü11–Ü13 + Modify), 1e (Ü14–Ü15 + Modify + Transfer), 1f (Ü16–Ü18). **Lektion 01 abgeschlossen.**
 - **Erledigt in Lektion 02:** 2a (Ü1–Ü3 + Modify), 2b (Ü4–Ü6), 2c (Ü7–Ü8 + Modify), 2d (Ü9–Ü11), 2e (Ü12–Ü14 + Modify), 2f (Ü15–Ü16). **Lektion 02 abgeschlossen.**
@@ -12,7 +12,7 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 - **Erledigt in Lektion 04:** 4a (Ü1–Ü3 + Modify), 4b (Ü4–Ü5 + Modify), 4c (Ü6–Ü8 + Modify + Transfer), 4d (Ü9–Ü10 + Modify). **Lektion 04 und Phase 1 abgeschlossen.**
 - **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify), 6d (Ü7–Ü8). **Lektion 06 abgeschlossen.**
 - **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify), 7b (Ü3–Ü4 + Modify), 7c (Ü5–Ü6 + Modify), 7d (Ü7). **Lektion 07 abgeschlossen.**
-- **Nächstes Häppchen:** Lektion 08 schreiben (Type Hints, Dataclasses; `==` bei Dataclass aufgreifen, siehe Karte) und das Übungsprojekt darum erweitern (z. B. `config` als Dataclass). Dann 8a.
+- **Nächstes Häppchen:** 8a (Ü1–Ü2: Type Hints). Danach 8b (Ü3–Ü5: Dataclasses, Modify zu Ü5 steht in den Lösungen), 8c (Ü6: `report.py` im Projekt).
 - **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Phase 2 am 2026-11-27 erreicht. Bis zu 5 Karten pro Session (vereinbart 2026-11-27).
 
 ### Tempo nach Einstufung
@@ -150,6 +150,8 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 - Keine Ankündigungen wie „zwei der drei Fallen“: verrät, dass noch eine kommt (L02 Ü6).
 - Kartentexte dürfen die Antwort nicht verraten (alte Karte „warum genau zwei Elemente“ umformuliert).
 - Karten müssen ohne Kontext lösbar sein: Beispieldaten immer in die Karte schreiben (Rückmeldung 2026-11-29).
+- Will rigoroses, aufmerksames Lesen einüben (2026-12-01): übt unterwegs und überfliegt dann. Bei mehrzeiligen Übungen eine Spur einfordern (Wert jeder Zeile notieren), letztes Glied einer Kette beachten.
+- Antwortet oft per Spracheingabe: Bezeichner und Groß-/Kleinschreibung großzügig lesen.
 - Sagt „b zeigt auf a“. Präziser: Namen zeigen immer auf Objekte, nie auf andere Namen. Darauf achten.
 
 ## Sessionlog
@@ -210,3 +212,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-30 | 7c Modify falsch, aber folgerichtig gedacht. Häppchen 7c abgeschlossen | Laden (ganzes Modul) vs. Binden (nur genannte Namen) |
 | 2026-11-30 | Karten: `print` ohne `return`, Argumentreihenfolge, `==`/`is`, Fehlertypen richtig (Box 2); `==` bei eigener Klasse falsch (Box 1). Karten um Beispielcode ergänzt | Antwortet per Spracheingabe, Tippfehler großzügig lesen |
 | 2026-12-01 | 7d Ü7 halb (Kette bis `base.py` richtig, `.mean()` übersehen: 20 statt 10). **Lektion 07 abgeschlossen** | Karten vom 01.12. noch nicht abgefragt |
+| 2026-12-01 | Lektion 08 geschrieben (3 Häppchen, 6 Übungen), Projekt um `report.py` (Dataclass `Score`) erweitert | Wunsch: aufmerksames Lesen üben |

@@ -36,7 +36,7 @@ Du kannst jederzeit eigenen Code mitbringen: „Erklär mir, was diese Funktion 
 |---|---|---|
 | 06 | [Klassen und Objekte: `self`, `__init__`, Methoden, Vererbung](lektionen/06_klassen/) | ✅ |
 | 07 | [Module, Imports, Pakete](lektionen/07_module_und_imports/) (am [Übungsprojekt](uebungsprojekt/)) | ✅ |
-| 08 | Type Hints und Dataclasses | ⬜ |
+| 08 | [Type Hints und Dataclasses](lektionen/08_type_hints_und_dataclasses/) | 🟡 |
 | 09 | Decorators, Context Manager (`with`), Generatoren | ⬜ |
 
 ### Phase 3: Polars

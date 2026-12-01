@@ -12,6 +12,7 @@ uebungsprojekt/
     ├── data.py              make_prices(): synthetische Stundenpreise
     ├── features.py          add_features(): Lag-24, Residuallast
     ├── evaluate.py          train_test_split(), mae()
+    ├── report.py            Score (Dataclass), score_models(), best()
     └── models/              Unterpaket
         ├── __init__.py      sammelt die Modelle an einer Stelle
         ├── base.py          BaseModel: fit, predict, score
