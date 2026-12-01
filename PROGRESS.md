@@ -4,15 +4,15 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 
 ## Aktueller Stand
 
-- **Lektion:** 07 Module, Imports, Pakete (Phase 2), am Übungsprojekt `uebungsprojekt/daforecast`
+- **Lektion:** 08 Type Hints und Dataclasses (Phase 2), noch zu schreiben, am Übungsprojekt `uebungsprojekt/daforecast`
 - **Erledigt:** Einstufung (Ü1–Ü9)
 - **Erledigt in Lektion 01:** Häppchen 1a (Ü1–Ü3 + Modify), 1b (Ü4–Ü7 + Transfer), 1c (Ü8–Ü10 + 2× Modify), 1d (Ü11–Ü13 + Modify), 1e (Ü14–Ü15 + Modify + Transfer), 1f (Ü16–Ü18). **Lektion 01 abgeschlossen.**
 - **Erledigt in Lektion 02:** 2a (Ü1–Ü3 + Modify), 2b (Ü4–Ü6), 2c (Ü7–Ü8 + Modify), 2d (Ü9–Ü11), 2e (Ü12–Ü14 + Modify), 2f (Ü15–Ü16). **Lektion 02 abgeschlossen.**
 - **Erledigt in Lektion 03:** 3a (Ü1–Ü4 + Modify). **Lektion 03 abgeschlossen.**
 - **Erledigt in Lektion 04:** 4a (Ü1–Ü3 + Modify), 4b (Ü4–Ü5 + Modify), 4c (Ü6–Ü8 + Modify + Transfer), 4d (Ü9–Ü10 + Modify). **Lektion 04 und Phase 1 abgeschlossen.**
 - **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify), 6d (Ü7–Ü8). **Lektion 06 abgeschlossen.**
-- **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify), 7b (Ü3–Ü4 + Modify), 7c (Ü5–Ü6 + Modify).
-- **Nächstes Häppchen:** 7d (Ü7: Aufrufkette durch drei Dateien). Danach Lektion 08 schreiben (Type Hints, Dataclasses) und das Übungsprojekt darum erweitern.
+- **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify), 7b (Ü3–Ü4 + Modify), 7c (Ü5–Ü6 + Modify), 7d (Ü7). **Lektion 07 abgeschlossen.**
+- **Nächstes Häppchen:** Lektion 08 schreiben (Type Hints, Dataclasses; `==` bei Dataclass aufgreifen, siehe Karte) und das Übungsprojekt darum erweitern (z. B. `config` als Dataclass). Dann 8a.
 - **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Phase 2 am 2026-11-27 erreicht. Bis zu 5 Karten pro Session (vereinbart 2026-11-27).
 
 ### Tempo nach Einstufung
@@ -75,11 +75,13 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | `daforecast/__init__.py` enthält nur `__version__`. Was liefert `import daforecast` gefolgt von `daforecast.config.AREA`? Was führt `import paket` aus? | 1 | 2026-12-01 |
 | `from daforecast.models import MeanModel` funktioniert, obwohl die Klasse in `models/naive.py` steht. Wie kommt das, und wo sieht man beim Lesen nach? | 1 | 2026-12-01 |
 | `from ..config import TARGET` in `base.py`: Wie viel von `config.py` wird ausgeführt? Welche Namen gibt es danach in `base.py`? | 1 | 2026-12-01 |
+| `BaseModel.score` (in `base.py`) ist `return mae(df[TARGET], self.predict(df))`. Aufruf `MeanModel().fit(train).score(test)`: Durch welche Dateien läuft das, und welche `predict` wird benutzt? | 1 | 2026-12-02 |
 
 ## Stolpersteine
 
 _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 
+- **2026-12-01, L07 Ü7:** `20.0` statt `10.0`: MAE als Summe statt Mittel der Absolutfehler gerechnet (`.mean()` am Ende übersehen). Aufrufkette nur bis `base.py` verfolgt; `mae` in `evaluate.py` und der Rücksprung zu `predict` in `naive.py` fehlten.
 - **2026-11-30, Karte:** `p1 == p2` bei zwei gleich befüllten Objekten einer eigenen Klasse als `True` erwartet (unsicher). Richtig: `False`, ohne `__eq__` vergleicht `==` die Identität.
 - **2026-11-30, L07 7c Modify:** Erwartet, dass `from ..config import TARGET` nur `TARGET` lädt und `daforecast.config` weiter fehlt. Richtig: Das Modul wird immer ganz ausgeführt und hängt danach am Paket; `from` bestimmt nur, welche Namen beim Importierenden landen.
 - **2026-11-30, L07 Ü5:** `import daforecast` und dann `daforecast.config.AREA` als `DE` geraten. Richtig: `AttributeError`, `import paket` führt nur `__init__.py` aus, Untermodule sind nicht automatisch da.
@@ -207,3 +209,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-30 | 7c Ü5 halb (`AttributeError` nicht erwartet), Ü6 halb (`__module__` = Definitionsort). Modify gestellt. Karten vom 30.11. noch nicht abgefragt (Session lief über Mitternacht) | `__init__.py` reicht Namen weiter |
 | 2026-11-30 | 7c Modify falsch, aber folgerichtig gedacht. Häppchen 7c abgeschlossen | Laden (ganzes Modul) vs. Binden (nur genannte Namen) |
 | 2026-11-30 | Karten: `print` ohne `return`, Argumentreihenfolge, `==`/`is`, Fehlertypen richtig (Box 2); `==` bei eigener Klasse falsch (Box 1). Karten um Beispielcode ergänzt | Antwortet per Spracheingabe, Tippfehler großzügig lesen |
+| 2026-12-01 | 7d Ü7 halb (Kette bis `base.py` richtig, `.mean()` übersehen: 20 statt 10). **Lektion 07 abgeschlossen** | Karten vom 01.12. noch nicht abgefragt |
