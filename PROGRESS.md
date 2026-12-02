@@ -60,13 +60,13 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | `def make_feature(col, lag=1)`; davor `print("start")`, dann `make_feature(lag=4, "price")`: In Python erlaubt? In R? Erscheint `start`? Welche Regel gilt für die Reihenfolge? | 2 | 2026-12-03 |
 | `SyntaxError` vs. `TypeError`: Wann wird welcher bemerkt, und woran erkennt man ihn? | 2 | 2026-12-03 |
 | `def show_price(x): print(x * 2)` (kein `return`), dann `r = show_price(30.0)`: Was erscheint auf dem Bildschirm, was steht danach in `r`? | 2 | 2026-12-03 |
-| `def f(*a, **k)` vs. Aufruf `f(*liste, **d)`: Was bewirken die Sterne jeweils? Welche Typen haben `a` und `k`? | 1 | 2026-11-28 |
+| `def f(*a, **k)`, Aufruf `f(*[1, 2], **{"lag": 4})`: Was bewirken die Sterne jeweils? Typ und Inhalt von `a` und `k`? | 2 | 2026-12-05 |
 | `train("lgbm", **{"max_depth": 5})`: Was passiert ohne und was mit `**kwargs` in der Definition von `train`? | 1 | 2026-11-28 |
-| `f = double` vs. `g = double(4)`: Was steht jeweils in `f` und `g`? | 1 | 2026-11-28 |
-| `sorted(d, key=lambda k: d[k])` vs. `sorted(d.items(), key=lambda kv: kv[1])`: Was kommt jeweils heraus? | 1 | 2026-11-28 |
-| `p2 = p1`, dann `p2.volume = 0.0`: Was ist `p1.volume`? Braucht man dafür eine Methode? | 1 | 2026-11-28 |
+| `def double(x): return x * 2`; `f = double` vs. `g = double(4)`: Was steht jeweils in `f` und `g`? | 2 | 2026-12-05 |
+| `d = {"wind": 12.4, "pv": 3.1}`: Was liefern `sorted(d, key=lambda k: d[k])` und `sorted(d.items(), key=lambda kv: kv[1])`? Typ des Ergebnisses und der Elemente? | 1 | 2026-12-03 |
+| `p2 = p1`, dann `p2.volume = 0.0`: Was ist `p1.volume`? Braucht man dafür eine Methode? | 2 | 2026-12-05 |
 | `p1 = Position("DE", 10.0)`, `p2 = Position("DE", 10.0)` (eigene Klasse, nur `__init__`): Was ergibt `p1 == p2`, und warum? | 1 | 2026-12-01 |
-| `class Book: trades = []` (im Klassenkörper) und `self.trades.append(...)`: Was passiert bei zwei Objekten? Wie richtig? | 1 | 2026-11-28 |
+| `class Book: trades = []` (im Klassenkörper) und `self.trades.append(...)`: Was passiert bei zwei Objekten? Wie richtig? | 2 | 2026-12-05 |
 | Eine Methode der Elternklasse ruft `self.mean()` auf. Welche `mean` läuft bei einem Objekt der Unterklasse? | 1 | 2026-11-29 |
 | `[self.mean_] * 3` mit `mean_ = 60.0`: Was kommt heraus? | 1 | 2026-11-30 |
 | Was fragt `==`, was fragt `is`? Wofür benutzt man `is` in der Praxis fast ausschließlich? | 2 | 2026-12-03 |
@@ -81,6 +81,7 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 
 _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 
+- **2026-12-02, Karte:** `sorted(d, key=...)` als sortiertes Dict erwartet. Richtig: `sorted` gibt immer eine Liste zurück, hier der Schlüssel; mit `d.items()` eine Liste von Tupeln. Sortierlogik (nach Wert, aufsteigend) war richtig.
 - **2026-12-01, L07 Ü7:** `20.0` statt `10.0`: MAE als Summe statt Mittel der Absolutfehler gerechnet (`.mean()` am Ende übersehen). Aufrufkette nur bis `base.py` verfolgt; `mae` in `evaluate.py` und der Rücksprung zu `predict` in `naive.py` fehlten.
 - **2026-11-30, Karte:** `p1 == p2` bei zwei gleich befüllten Objekten einer eigenen Klasse als `True` erwartet (unsicher). Richtig: `False`, ohne `__eq__` vergleicht `==` die Identität.
 - **2026-11-30, L07 7c Modify:** Erwartet, dass `from ..config import TARGET` nur `TARGET` lädt und `daforecast.config` weiter fehlt. Richtig: Das Modul wird immer ganz ausgeführt und hängt danach am Paket; `from` bestimmt nur, welche Namen beim Importierenden landen.
@@ -213,3 +214,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-11-30 | Karten: `print` ohne `return`, Argumentreihenfolge, `==`/`is`, Fehlertypen richtig (Box 2); `==` bei eigener Klasse falsch (Box 1). Karten um Beispielcode ergänzt | Antwortet per Spracheingabe, Tippfehler großzügig lesen |
 | 2026-12-01 | 7d Ü7 halb (Kette bis `base.py` richtig, `.mean()` übersehen: 20 statt 10). **Lektion 07 abgeschlossen** | Karten vom 01.12. noch nicht abgefragt |
 | 2026-12-01 | Lektion 08 geschrieben (3 Häppchen, 6 Übungen), Projekt um `report.py` (Dataclass `Score`) erweitert | Wunsch: aufmerksames Lesen üben |
+| 2026-12-02 | Karten: Klassenattribut, Sterne, `f = double`, Attribut am gemeinsamen Objekt richtig (Box 2); `sorted` auf Dict falsch (Box 1) | Rückgabetyp von `sorted` |
