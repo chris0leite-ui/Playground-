@@ -12,8 +12,8 @@ _Gedächtnis zwischen den Sessions. Claude aktualisiert diese Datei am Ende jede
 - **Erledigt in Lektion 04:** 4a (Ü1–Ü3 + Modify), 4b (Ü4–Ü5 + Modify), 4c (Ü6–Ü8 + Modify + Transfer), 4d (Ü9–Ü10 + Modify). **Lektion 04 und Phase 1 abgeschlossen.**
 - **Erledigt in Lektion 06:** 6a (Ü1–Ü2 + Modify), 6b (Ü3–Ü5 + Modify), 6c (Ü6 + Modify), 6d (Ü7–Ü8). **Lektion 06 abgeschlossen.**
 - **Erledigt in Lektion 07:** 7a (Ü1–Ü2 + Modify), 7b (Ü3–Ü4 + Modify), 7c (Ü5–Ü6 + Modify), 7d (Ü7). **Lektion 07 abgeschlossen.**
-- **Erledigt in Lektion 08:** 8a Ü1–Ü2 (Modify gestellt, Antwort offen: `to_mwh(volume_kwh: float)` mit `volume_kwh / 1000`, Aufrufe `to_mwh(5000)` und `to_mwh("5000")`. Ergebnis: `5.0`, dann `TypeError: unsupported operand type(s) for /: 'str' and 'int'` aus der Division, nicht aus dem Hint).
-- **Nächstes Häppchen:** ggf. Modify zu 8a auflösen, dann 8b (Ü3–Ü5: Dataclasses, Modify zu Ü5 steht in den Lösungen), 8c (Ü6: `report.py` im Projekt).
+- **Erledigt in Lektion 08:** 8a (Ü1–Ü2 + Modify).
+- **Nächstes Häppchen:** 8b (Ü3–Ü5: Dataclasses, Modify zu Ü5 steht in den Lösungen), 8c (Ü6: `report.py` im Projekt).
 - **Tempo (vereinbart 2026-11-25):** 03 auf ein Häppchen straffen, 05 nicht als eigene Lektion, sondern in andere Lektionen einstreuen; 04 gründlich. Phase 2 am 2026-11-27 erreicht. Bis zu 5 Karten pro Session (vereinbart 2026-11-27).
 
 ### Tempo nach Einstufung
@@ -79,11 +79,13 @@ Box 1 = täglich · Box 2 = alle 3 Tage · Box 3 = wöchentlich
 | `BaseModel.score` (in `base.py`) ist `return mae(df[TARGET], self.predict(df))`. Aufruf `MeanModel().fit(train).score(test)`: Durch welche Dateien läuft das, und welche `predict` wird benutzt? | 1 | 2026-12-02 |
 | `def lag_name(col: str, lag: int) -> str: return f"{col}_lag_{lag}"`: Was passiert bei `lag_name("price", "24")`? Wer prüft Type Hints? | 1 | 2026-12-03 |
 | Was bedeutet `cap: float \| None = None` in einer Funktionsdefinition (Hint und Default getrennt erklären)? Was prüft `if not prices:` bei einer Liste? | 1 | 2026-12-03 |
+| Was ergeben `5000 / 1000`, `5000 // 1000` und `"5000" / 1000` in Python? | 1 | 2026-12-03 |
 
 ## Stolpersteine
 
 _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 
+- **2026-12-02, L08 8a Modify:** `5000 / 1000` als `5` erwartet. Richtig: `5.0`, `/` liefert immer einen Float (`//` wäre ganzzahlig). Ob `str / int` definiert ist, war offen: `TypeError`.
 - **2026-12-02, L08 Ü1:** Bei falschem Argumenttyp (`lag: int`, übergeben `"24"`) `TypeError` erwartet. Richtig: Type Hints werden zur Laufzeit nicht geprüft, der Code läuft durch. `float | None` und `if not prices` waren unbekannt, aber richtig erschlossen.
 - **2026-12-02, Karte:** `sorted(d, key=...)` als sortiertes Dict erwartet. Richtig: `sorted` gibt immer eine Liste zurück, hier der Schlüssel; mit `d.items()` eine Liste von Tupeln. Sortierlogik (nach Wert, aufsteigend) war richtig.
 - **2026-12-01, L07 Ü7:** `20.0` statt `10.0`: MAE als Summe statt Mittel der Absolutfehler gerechnet (`.mean()` am Ende übersehen). Aufrufkette nur bis `base.py` verfolgt; `mae` in `evaluate.py` und der Rücksprung zu `predict` in `naive.py` fehlten.
@@ -220,3 +222,4 @@ _Wo eine Vorhersage danebenlag. Daraus werden Wiederholungskarten._
 | 2026-12-01 | Lektion 08 geschrieben (3 Häppchen, 6 Übungen), Projekt um `report.py` (Dataclass `Score`) erweitert | Wunsch: aufmerksames Lesen üben |
 | 2026-12-02 | Karten: Klassenattribut, Sterne, `f = double`, Attribut am gemeinsamen Objekt richtig (Box 2); `sorted` auf Dict falsch (Box 1) | Rückgabetyp von `sorted` |
 | 2026-12-02 | 8a Ü1 falsch (Hints als Laufzeitprüfung gelesen), Ü2 richtig. Modify gestellt | Spur-Format erklärt |
+| 2026-12-02 | 8a Modify halb (`5` statt `5.0`, Fehler als Möglichkeit genannt). Häppchen 8a abgeschlossen | Fehler kommt aus der Operation, nicht aus dem Hint |
